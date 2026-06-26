@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiplication Duel</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Start Screen -->
+      <div id="start-screen" class="screen">
+        <h1 class="title">Multiplication Duel</h1>
+        <p class="subtitle">Two players &bull; 10 challenges &bull; 10 seconds each</p>
+        <div class="players-row">
+          <div class="player-setup">
+            <span class="player-label player1-color">Player 1</span>
+            <input id="p1-name" type="text" placeholder="Name" maxlength="12" />
+          </div>
+          <div class="vs">VS</div>
+          <div class="player-setup">
+            <span class="player-label player2-color">Player 2</span>
+            <input id="p2-name" type="text" placeholder="Name" maxlength="12" />
+          </div>
+        </div>
+        <button id="start-btn" class="btn primary">Start Duel</button>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="game-screen" class="screen hidden">
+        <div class="scoreboard">
+          <div class="score-card">
+            <span id="p1-score-name" class="player1-color">Player 1</span>
+            <span id="p1-score" class="score-num">0</span>
+          </div>
+          <div class="score-card center-info">
+            <span id="round-info">Round 1/10</span>
+            <span id="turn-indicator"></span>
+          </div>
+          <div class="score-card">
+            <span id="p2-score-name" class="player2-color">Player 2</span>
+            <span id="p2-score" class="score-num">0</span>
+          </div>
+        </div>
+
+        <div id="question-area">
+          <div id="countdown-overlay" class="hidden">
+            <span id="countdown-number">3</span>
+          </div>
+          <div id="question-text"></div>
+          <div id="timer-bar"><div id="timer-fill"></div></div>
+          <div id="timer-number">10.0</div>
+          <div class="answer-row">
+            <input id="answer-input" type="number" placeholder="Type your answer..." autocomplete="off" />
+            <button id="submit-btn" class="btn primary">Submit</button>
+          </div>
+          <div id="feedback" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="result-screen" class="screen hidden">
+        <h1 class="title">Game Over!</h1>
+        <div id="final-scores">
+          <div class="final-player">
+            <span id="final-p1-name" class="player1-color"></span>
+            <span id="final-p1-score" class="big-score">0</span>
+          </div>
+          <div class="vs">VS</div>
+          <div class="final-player">
+            <span id="final-p2-name" class="player2-color"></span>
+            <span id="final-p2-score" class="big-score">0</span>
+          </div>
+        </div>
+        <div id="winner-announce"></div>
+        <button id="play-again-btn" class="btn primary">Play Again</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
